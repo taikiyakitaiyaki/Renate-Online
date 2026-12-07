@@ -160,7 +160,7 @@ js = mustReplace(js, "'use strict';\n", `'use strict';
 js = mustReplace(js, "window.location.pathname !== '/'", "location.pathname.replace(/index\\.html$/, '') !== SITE_ROOT.pathname", 'sjekken for forsiden');
 js = mustReplace(js, 'a.href = item.url;', 'a.href = siteUrl(item.url);', 'lenken i søkeforslagene');
 js = mustReplace(js, 'location.href = selectedItem.url;', 'location.href = siteUrl(selectedItem.url);', 'valgt søkeforslag');
-js = mustReplace(js, 'location.href = chosen.url;', 'location.href = siteUrl(chosen.url);', 'søk med Enter');
+
 await write('assets/help.js', js);
 
 for (const a of assets) {

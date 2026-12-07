@@ -7,7 +7,7 @@ Denne grenen inneholder bare nettsiden: hjelpesenteret fra prototypen som ferdig
 - populære spørsmål
 - chatten med Lena
 
-**Adresse når GitHub Pages er slått på:** https://yonesf.github.io/Renate-Online/
+**Adresse når GitHub Pages er slått på:** https://taikiyakitaiyaki.github.io/Renate-Online/
 
 ## Lena i denne utgaven
 
@@ -39,7 +39,7 @@ node tools/serve.mjs
 
 ## Lage utgaven på nytt
 
-Kjør verktøyene fra en checkout av denne grenen mens prototypen kjører lokalt (`docker compose up` på grenen `ux-support-page-refactor`):
+Kjør verktøyene fra en checkout av denne grenen mens prototypen kjører lokalt (`docker compose up` på grenen `Provbar-demo-update`):
 
 ```
 node tools/record-lena.mjs
