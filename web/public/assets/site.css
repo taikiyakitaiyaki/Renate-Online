@@ -1407,6 +1407,7 @@ body:has(.search-page-shell) #innhold {
   border-radius: 6px;
   color: var(--muted);
   text-decoration: none;
+  overflow-wrap: anywhere;
   transition: background-color 0.15s, color 0.15s;
 }
 
