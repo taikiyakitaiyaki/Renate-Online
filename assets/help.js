@@ -268,16 +268,29 @@
       if (rawQuery !== '' && currentMatches.length === 0) {
         const li = document.createElement('li');
         li.className = 'search-suggestion-empty';
-        li.setAttribute('role', 'option');
-        li.setAttribute('aria-disabled', 'true');
-        li.textContent = 'Ingen hurtigforslag. Trykk Enter for å søke i alle hjelpeartiklene.';
+        suggestionList.setAttribute('role', 'region');
+        suggestionList.setAttribute('aria-label', 'Ingen hurtigforslag');
+        li.setAttribute('role', 'status');
+        const message = document.createElement('span');
+        message.textContent = 'Ingen hurtigforslag. Trykk Enter for å søke i alle hjelpeartiklene.';
+        const askLena = document.createElement('button');
+        askLena.type = 'button';
+        askLena.className = 'search-suggestion-ask-lena';
+        askLena.dataset.chatOpen = '';
+        askLena.setAttribute('aria-label', 'Start chat med Lena');
+        askLena.textContent = 'Spør Lena';
+        askLena.addEventListener('click', () => { suggestionList.hidden = true; });
+        li.append(message, askLena);
         suggestionList.appendChild(li);
         suggestionList.hidden = false;
         positionSuggestions();
         return;
       }
 
+      suggestionList.setAttribute('role', 'listbox');
+      suggestionList.setAttribute('aria-label', 'Søkeforslag');
       currentMatches.forEach((item, index) => {
+
         const li = document.createElement('li');
         li.setAttribute('role', 'option');
         const a = document.createElement('a');

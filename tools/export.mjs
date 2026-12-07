@@ -70,6 +70,7 @@ function transformPage(html, p) {
     .replace(/ nonce="[^"]*"/g, '')
     .replace(/\b(href|src|action)="(\/(?!\/)[^"]*)"/g, (m, attr, url) => `${attr}="${relative(url, prefix)}"`)
     .replace(/url\((["']?)(\/assets\/[^"')]+)\1\)/g, (m, quote, url) => `url(${quote}${relative(url, prefix)}${quote})`);
+  out = out.replace(/([?&]v=)6b16a8a0\b/g, '$1lena-search-20261207');
   out = mustReplace(out, `data-origin="http://${AGENT_HOST}"`, `data-origin="${prefix}lena"`, 'adressen til Lenas panel');
   out = mustReplace(out, '<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<link rel="icon" href="data:,">', 'meta charset');
   out = mustReplace(out, '<div class="wrap">Hjelp med produkter, prosjekt og tekniske utfordringer</div>',
@@ -167,6 +168,24 @@ js = mustReplace(js, 'a.href = item.url;', 'a.href = siteUrl(item.url);', 'lenke
 js = mustReplace(js, 'location.href = selectedItem.url;', 'location.href = siteUrl(selectedItem.url);', 'valgt søkeforslag');
 
 js = mustReplace(js, "const catalogUrl = new URL('/assets/search-catalog.json', location.origin);", "const catalogUrl = new URL('assets/search-catalog.json', SITE_ROOT);", 'undermappesti til hurtigforslagene');
+const noSuggestionPattern = /li\.setAttribute\('role', 'option'\);\r?\n\s*li\.setAttribute\('aria-disabled', 'true'\);\r?\n\s*li\.textContent = [^;]+;/;
+if (!noSuggestionPattern.test(js)) throw new Error('Fant ikke visningen for tomme hurtigforslag');
+js = js.replace(noSuggestionPattern, `suggestionList.setAttribute('role', 'region');
+        suggestionList.setAttribute('aria-label', 'Ingen hurtigforslag');
+        li.setAttribute('role', 'status');
+        const message = document.createElement('span');
+        message.textContent = 'Ingen hurtigforslag. Trykk Enter for \\u00e5 s\\u00f8ke i alle hjelpeartiklene.';
+        const askLena = document.createElement('button');
+        askLena.type = 'button';
+        askLena.className = 'search-suggestion-ask-lena';
+        askLena.dataset.chatOpen = '';
+        askLena.setAttribute('aria-label', 'Start chat med Lena');
+        askLena.textContent = 'Sp\\u00f8r Lena';
+        askLena.addEventListener('click', () => { suggestionList.hidden = true; });
+        li.append(message, askLena);`);
+js = mustReplace(js, "      currentMatches.forEach((item, index) => {", `      suggestionList.setAttribute('role', 'listbox');
+      suggestionList.setAttribute('aria-label', 'S\\u00f8keforslag');
+      currentMatches.forEach((item, index) => {`, 'tilbakestilling av hurtigforslagslisten');
 js = mustReplace(js, "const searchForm = document.querySelector('.hero-search');", `const searchForm = document.querySelector('.hero-search');
   if (searchForm) searchForm.action = siteUrl('sok/');`, 'statisk søkeskjema');
 await write('assets/help.js', js);
