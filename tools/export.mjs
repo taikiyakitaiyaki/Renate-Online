@@ -70,7 +70,7 @@ function transformPage(html, p) {
     .replace(/ nonce="[^"]*"/g, '')
     .replace(/\b(href|src|action)="(\/(?!\/)[^"]*)"/g, (m, attr, url) => `${attr}="${relative(url, prefix)}"`)
     .replace(/url\((["']?)(\/assets\/[^"')]+)\1\)/g, (m, quote, url) => `url(${quote}${relative(url, prefix)}${quote})`);
-  out = out.replace(/([?&]v=)6b16a8a0\b/g, '$1lena-search-20261207');
+  out = out.replace(/([?&]v=)6b16a8a0\b/g, '$1lena-search-20261207b');
   out = mustReplace(out, `data-origin="http://${AGENT_HOST}"`, `data-origin="${prefix}lena"`, 'adressen til Lenas panel');
   out = mustReplace(out, '<meta charset="utf-8">', '<meta charset="utf-8">\n<meta name="robots" content="noindex">\n<link rel="icon" href="data:,">', 'meta charset');
   out = mustReplace(out, '<div class="wrap">Hjelp med produkter, prosjekt og tekniske utfordringer</div>',
