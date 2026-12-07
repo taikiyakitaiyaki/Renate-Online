@@ -125,6 +125,7 @@
 
   // Google-aktig søkefelt med direkte forslag mens kunden skriver.
   const searchForm = document.querySelector('.hero-search');
+  if (searchForm) searchForm.action = siteUrl('sok/');
   const searchInput = searchForm?.querySelector('.hero-search-input');
   const suggestionList = document.getElementById('search-suggestions');
 

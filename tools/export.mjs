@@ -76,11 +76,15 @@ function transformPage(html, p) {
     '<div class="wrap"><span><span class="demo-badge" title="Prototype fra IS-219 – ikke Creative Arts offisielle hjelpesenter">Prototype</span>'
       + 'Hjelp med produkter, prosjekt og tekniske utfordringer</span></div>',
     'den røde stripen øverst');
+  if (p === '/sok') {
+    const scripts = `<script src="${prefix}lena/search-index.js"></script>\n<script src="${prefix}assets/search-results.js"></script>\n</body>`;
+    out = mustReplace(out, '</body>', scripts, 'statisk søkeresultatside');
+  }
   return out;
 }
 
 const seen = new Set();
-const queue = ['/', '/kategori/sublimering', '/kategori/varmepresser', '/kategori/vinyl-og-tekstil'];
+const queue = ['/', '/kategori/sublimering', '/kategori/varmepresser', '/kategori/vinyl-og-tekstil', '/sok'];
 const pages = new Map();
 while (queue.length) {
   const p = queue.shift();
@@ -161,6 +165,8 @@ js = mustReplace(js, "window.location.pathname !== '/'", "location.pathname.repl
 js = mustReplace(js, 'a.href = item.url;', 'a.href = siteUrl(item.url);', 'lenken i søkeforslagene');
 js = mustReplace(js, 'location.href = selectedItem.url;', 'location.href = siteUrl(selectedItem.url);', 'valgt søkeforslag');
 
+js = mustReplace(js, "const searchForm = document.querySelector('.hero-search');", `const searchForm = document.querySelector('.hero-search');
+  if (searchForm) searchForm.action = siteUrl('sok/');`, 'statisk søkeskjema');
 await write('assets/help.js', js);
 
 for (const a of assets) {
@@ -210,6 +216,9 @@ for (const [p, html] of pages) {
   }
 }
 await write('lena/search-index.js', `// Tekstene i hjelpesenteret, delt opp i avsnitt. Laget av tools/export.mjs.\nwindow.LENA_SEARCH = ${JSON.stringify(index)};\n`);
+
+const searchResultsScript = await fs.readFile(path.join(SITE, 'tools/search-results.js'));
+await write('assets/search-results.js', searchResultsScript);
 
 console.log(`Sider: ${pages.size}, bilder: ${media.size}, filer i assets: ${assets.size}, avsnitt i søkeindeksen: ${index.length}`);
 for (const p of pages.keys()) console.log(`  ${pageFile(p)}`);
