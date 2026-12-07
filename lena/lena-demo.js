@@ -9,6 +9,7 @@
 
   const panel = document.querySelector('.panel');
   const log = document.getElementById('log');
+  const scrollLatest = document.getElementById('scroll-latest');
   const form = document.getElementById('form');
   const input = document.getElementById('input');
   const suggestions = document.getElementById('suggestions');
@@ -18,6 +19,19 @@
   const SECTIONS = window.LENA_SEARCH || [];
   const STORE = 'ca_demo_chat';
   const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function updateScrollButton() {
+    const distanceFromBottom = log.scrollHeight - log.clientHeight - log.scrollTop;
+    const isVisible = distanceFromBottom > 80;
+    scrollLatest.classList.toggle('is-visible', isVisible);
+    scrollLatest.setAttribute('aria-hidden', String(!isVisible));
+    scrollLatest.tabIndex = isVisible ? 0 : -1;
+  }
+
+  log.addEventListener('scroll', updateScrollButton, { passive: true });
+  scrollLatest.addEventListener('click', () => {
+    log.scrollTo({ top: log.scrollHeight, behavior: 'smooth' });
+  });
+  updateScrollButton();
 
   // ------------------------------------------------------------------ visning (som i panel.js)
   function escapeHtml(text) {
