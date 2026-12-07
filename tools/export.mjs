@@ -121,6 +121,7 @@ for (const [p] of pages) {
   if (res.status !== 200) throw new Error(`Panelet svarte ${res.status}`);
   let html = res.body.toString('utf8').replace(/ nonce="[^"]*"/g, '');
   html = html.replace(/href="\/assets\/site\.css(\?[^"]*)?"/, (m, q = '') => `href="../assets/site.css${q}"`);
+  html = html.replace('src="/assets/creativeart-logo-light.png"', 'src="../assets/creativeart-logo-light.png"');
   html = html.replace(/<script src="\/assets\/panel\.js[^"]*"><\/script>/,
     '<script src="answers.js"></script>\n<script src="search-index.js"></script>\n<script src="lena-demo.js"></script>');
   if (!html.includes('lena-demo.js')) throw new Error('Fant ikke panel.js i panelet');
