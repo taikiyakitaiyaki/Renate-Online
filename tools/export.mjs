@@ -165,9 +165,12 @@ js = mustReplace(js, "window.location.pathname !== '/'", "location.pathname.repl
 js = mustReplace(js, 'a.href = item.url;', 'a.href = siteUrl(item.url);', 'lenken i søkeforslagene');
 js = mustReplace(js, 'location.href = selectedItem.url;', 'location.href = siteUrl(selectedItem.url);', 'valgt søkeforslag');
 
+js = mustReplace(js, "const catalogUrl = new URL('/assets/search-catalog.json', location.origin);", "const catalogUrl = new URL('assets/search-catalog.json', SITE_ROOT);", 'undermappesti til hurtigforslagene');
 js = mustReplace(js, "const searchForm = document.querySelector('.hero-search');", `const searchForm = document.querySelector('.hero-search');
   if (searchForm) searchForm.action = siteUrl('sok/');`, 'statisk søkeskjema');
 await write('assets/help.js', js);
+
+assets.add('/assets/search-catalog.json');
 
 for (const a of assets) {
   if (a === '/assets/site.css' || a === '/assets/help.js') continue;

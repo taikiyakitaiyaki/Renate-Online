@@ -136,7 +136,7 @@
   ) {
     let SUGGESTIONS = [];
     const scriptUrl = new URL(document.querySelector('script[src*="/assets/help.js"]')?.src ?? location.href, location.href);
-    const catalogUrl = new URL('/assets/search-catalog.json', location.origin);
+    const catalogUrl = new URL('assets/search-catalog.json', SITE_ROOT);
     const assetVersion = scriptUrl.searchParams.get('v');
     if (assetVersion) catalogUrl.searchParams.set('v', assetVersion);
 
