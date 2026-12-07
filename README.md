@@ -1,56 +1,65 @@
-# Renate Online – statisk utgave for GitHub Pages
+# Renate Online – statisk demo for GitHub Pages
 
-Denne grenen inneholder bare nettsiden: hjelpesenteret fra prototypen som ferdige HTML-, CSS- og JavaScript-filer. Det er ingen PHP, ingen database og ingen API-nøkler. Alt kan brukes som i prototypen:
-- søk med forslag mens du skriver
-- kategorier og temaer
-- vedlikeholdsguiden med bilder
-- populære spørsmål
-- chatten med Lena
+Denne grenen inneholder en ferdigbygd, statisk utgave av hjelpesenteret. GitHub Pages serverer HTML, CSS, JavaScript og JSON-filer. Den kjører ikke PHP, database eller backend.
 
-**Adresse når GitHub Pages er slått på:** https://taikiyakitaiyaki.github.io/Renate-Online/
+Demoen inneholder:
 
-## Lena i denne utgaven
+- søk med hurtigforslag mens du skriver og en egen side med søkeresultater
+- kategorier, temaer og populære spørsmål
+- vedlikeholdsguiden med artikler og bilder
+- en statisk demo av chatten med Lena
 
-GitHub Pages kan ikke kjøre en server, og en API-nøkkel i nettleseren ville vært synlig for alle. Derfor svarer Lena slik:
+**Demo:** https://taikiyakitaiyaki.github.io/Renate-Online/
 
-- **Ekte svar på vanlige spørsmål.** 16 vanlige spørsmål ble stilt til den ekte Lena (Claude) i prototypen, og svarene ligger i `lena/answers.js`. Når kunden spør om noe som ligner, vises Lenas eget svar, strømmet og med lenker til guiden. Det gjelder også overlevering ved spørsmål om pakke og retur.
-- **Søk i hjelpesenteret ellers.** Andre spørsmål besvares med et søk i hjelpesenterets egne tekster. Svaret er merket «Demo – søk i hjelpesenteret».
-- **Ingenting sendes noe sted.** Samtalen blir bare i nettleseren og følger med fra side til side.
+## Lena i Pages-demoen
+
+GitHub Pages kjører ingen server. Derfor gjør ikke denne utgaven live-kall til Claude, og det finnes ingen API-nøkkel i nettleseren.
+
+- **Forhåndsinnspilte svar:** 16 vanlige spørsmål ble stilt til Lena i prototypen. Svarene er lagret i `lena/answers.js`. Når et spørsmål ligner på et av disse, viser demoen det tilhørende svaret gradvis, med lenker til relevante guider. Dette inkluderer eksempler på overlevering ved spørsmål om pakke og retur.
+- **Andre spørsmål:** Demoen søker i hjelpesenterets statiske tekster. Lena viser svaret som «Demo – søk i hjelpesenteret».
+- **Personvern:** Spørsmål og meldinger sendes ikke til en backend eller AI-tjeneste. Samtalen lagres i `sessionStorage` i den aktuelle nettleserfanen og kan følge med når du navigerer mellom sidene i samme fane.
 
 Under skrivefeltet står det at chatten er en demo.
 
-## Slå på GitHub Pages
+## GitHub Pages-oppsett
+
+Publiseringskilden for denne demoen er grenen `PrøvbarDemo` og mappen `/ (root)`.
+
+For å kontrollere eller endre oppsettet:
 
 1. Gå til **Settings → Pages**.
-2. Under **Source**, velg «Deploy from a branch».
-3. Velg branch `PrøvbarDemo` og mappen `/ (root)`, og trykk **Save**.
+2. Under **Build and deployment**, velg **Deploy from a branch**.
+3. Velg `PrøvbarDemo` og `/ (root)`, og trykk **Save**.
 
-Etter et par minutter ligger siden på adressen over.
-
-Var en annen gren valgt før `PrøvbarDemo`, kan GitHub publisere begge, og den som blir ferdig sist, er den som vises. Gå til **Deployments** og sjekk at `PrøvbarDemo` er markert som **Active**. Er den ikke det, starter du en ny publisering: sett Branch til **None** og lagre, og velg så `PrøvbarDemo` igjen og lagre.
+Sjekk **Actions** eller **Deployments** for status på den nyeste Pages-byggingen. Eldre kjøringer kan fortsatt vises i historikken; det betyr ikke i seg selv at flere grener publiseres samtidig.
 
 ## Forhåndsvisning lokalt
 
-```
+Kjør:
+
+```sh
 node tools/serve.mjs
 ```
 
-Åpne http://localhost:4173/Renate-Online/. Serveren oppfører seg som GitHub Pages, med samme undermappe og 404-side.
+Åpne deretter http://localhost:4173/Renate-Online/. Forhåndsvisningsserveren bruker samme undermappe-oppsett og 404-side som Pages.
 
-## Lage utgaven på nytt
+## Lage Pages-utgaven på nytt
 
-Kjør verktøyene fra en checkout av denne grenen mens prototypen kjører lokalt (`docker compose up` på grenen `Provbar-demo-update`):
+Eksportverktøyene ligger i denne grenen. Prototypen må kjøre lokalt fra grenen `Provbar-demo-update` mens eksporten henter sidene:
 
-```
+```sh
 node tools/record-lena.mjs
 node tools/export.mjs
 ```
 
-`record-lena.mjs` tar opp Lenas svar på nytt, med ett kall til Claude per spørsmål. Spørsmålene står øverst i skriptet. `export.mjs` henter alle sidene og bygger utgaven.
+`record-lena.mjs` gjør et Claude-kall for hvert spørsmål når svarene tas opp på nytt. Dette trengs ikke for å bruke Pages-demoen. `export.mjs` henter sidene fra den lokale prototypen og lager statiske filer.
+
+Hold eventuell lokal API-konfigurasjon privat. Ikke legg `.env` eller API-nøkler i Pages-grenen.
 
 ## Forskjeller fra prototypen
 
-- Lena er en demo, som beskrevet over.
-- Den røde stripen øverst har merket «Prototype».
-- Sidene er merket `noindex`, så de ikke dukker opp i søkemotorer som Creative Arts hjelpesenter.
-- Toppfeltet bryter over to linjer på mobil. I prototypen blir siden for bred på telefon.
+- Lena er en forhåndsinnspilt demo med lokalt søk, ikke en live AI-chat.
+- Samtalen sendes ikke til en server.
+- Den røde stripen er merket «Prototype».
+- Sidene har `noindex` for å redusere risikoen for at demoen forveksles med Creative Arts offisielle hjelpesenter.
+- Mobilvisningen tilpasser toppfelt og kapittellenker til smale skjermer.
