@@ -168,24 +168,6 @@ js = mustReplace(js, 'a.href = item.url;', 'a.href = siteUrl(item.url);', 'lenke
 js = mustReplace(js, 'location.href = selectedItem.url;', 'location.href = siteUrl(selectedItem.url);', 'valgt søkeforslag');
 
 js = mustReplace(js, "const catalogUrl = new URL('/assets/search-catalog.json', location.origin);", "const catalogUrl = new URL('assets/search-catalog.json', SITE_ROOT);", 'undermappesti til hurtigforslagene');
-const noSuggestionPattern = /li\.setAttribute\('role', 'option'\);\r?\n\s*li\.setAttribute\('aria-disabled', 'true'\);\r?\n\s*li\.textContent = [^;]+;/;
-if (!noSuggestionPattern.test(js)) throw new Error('Fant ikke visningen for tomme hurtigforslag');
-js = js.replace(noSuggestionPattern, `suggestionList.setAttribute('role', 'region');
-        suggestionList.setAttribute('aria-label', 'Ingen hurtigforslag');
-        li.setAttribute('role', 'status');
-        const message = document.createElement('span');
-        message.textContent = 'Ingen hurtigforslag. Trykk Enter for \\u00e5 s\\u00f8ke i alle hjelpeartiklene.';
-        const askLena = document.createElement('button');
-        askLena.type = 'button';
-        askLena.className = 'search-suggestion-ask-lena';
-        askLena.dataset.chatOpen = '';
-        askLena.setAttribute('aria-label', 'Start chat med Lena');
-        askLena.textContent = 'Sp\\u00f8r Lena';
-        askLena.addEventListener('click', () => { suggestionList.hidden = true; });
-        li.append(message, askLena);`);
-js = mustReplace(js, "      currentMatches.forEach((item, index) => {", `      suggestionList.setAttribute('role', 'listbox');
-      suggestionList.setAttribute('aria-label', 'S\\u00f8keforslag');
-      currentMatches.forEach((item, index) => {`, 'tilbakestilling av hurtigforslagslisten');
 js = mustReplace(js, "const searchForm = document.querySelector('.hero-search');", `const searchForm = document.querySelector('.hero-search');
   if (searchForm) searchForm.action = siteUrl('sok/');`, 'statisk søkeskjema');
 await write('assets/help.js', js);
