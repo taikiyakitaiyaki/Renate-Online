@@ -56,6 +56,12 @@ node tools/export.mjs
 
 Hold eventuell lokal API-konfigurasjon privat. Ikke legg `.env` eller API-nøkler i Pages-grenen.
 
+## Kjøre prototypen med backend og live AI-chat
+
+GitHub Pages-demoen bruker forhåndsinnspilte svar. Hvis du vil prøve prototypen med backend og live AI-chat, må du kjøre den lokalt fra branchen [`Provbar-demo-update`](https://github.com/taikiyakitaiyaki/Renate-Online/tree/Provbar-demo-update).
+
+Se README-en i den branchen for oppsett og startinstruksjoner. Live-chatten krever lokal API-konfigurasjon. Ikke del eller legg API-nøkler i GitHub.
+
 ## Forskjeller fra prototypen
 
 - Lena er en forhåndsinnspilt demo med lokalt søk, ikke en live AI-chat.
