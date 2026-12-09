@@ -84,8 +84,3 @@ Den kjører ruff og pytest for `agent`, fmt, clippy og test for `search`, og lin
 - Besøkende er ikke brukere. Bare en HMAC av enhetstokenet lagres, og en enhet ser aldri en annens samtale.
 - Én nøkkel per tjeneste: `docker-compose.yml` gir Anthropic-nøkkelen bare til `agent` og Voyage-nøkkelen bare til `search`.
 
-## Kjøre prototypen med backend og live AI-chat
-
-GitHub Pages-demoen bruker forhåndsinnspilte svar. Hvis du vil prøve prototypen med backend og live AI-chat, må du kjøre den lokalt fra branchen [`Provbar-demo-update`](https://github.com/taikiyakitaiyaki/Renate-Online/tree/Provbar-demo-update).
-
-Se README-en i den branchen for oppsett og startinstruksjoner. Live-chatten krever lokal API-konfigurasjon. Ikke del eller legg API-nøkler i GitHub.
